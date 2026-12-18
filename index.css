@@ -71,7 +71,10 @@ video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: 100% 20%;
+  /* red.jpg has a blue panel on its left half; zoom in from the right so it never shows on phones */
+  transform: scale(1.15);
+  transform-origin: 100% 20%;
 }
 
 /* Layered colour stripes (decorative) */
@@ -148,6 +151,7 @@ video {
 
   .hero-image img {
     object-position: 75% 20%;
+    transform: none;
   }
 
   .stripe {
