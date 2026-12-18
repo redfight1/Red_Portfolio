@@ -1,0 +1,476 @@
+/* =========================================================
+   Red Sabido Portfolio – responsive stylesheet
+   Mobile-first. No fixed pixel offsets or negative-margin
+   hacks, so layouts reflow cleanly on any screen size.
+   ========================================================= */
+
+:root {
+  --bg: #2B030D;
+  --ink: #2B030D;
+  --card: #ffffff;
+  --radius: 24px;
+  --shadow: 0 22px 24px -6px rgba(41, 3, 12, 0.55);
+  --pad-x: clamp(1rem, 4vw, 3rem);
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+
+  /* wavy edge used on the hero stripes (desktop) */
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 700' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C100,150 20,250 80,400 C130,520 30,600 0,700 Z' fill='black'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg);
+  font-family: var(--sans);
+  color: var(--ink);
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+  --img-h: clamp(240px, 70vw, 420px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--img-h) * 1.1);
+  z-index: 0;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* Layered colour stripes (decorative) */
+.stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(var(--img-h) * (0.85 - var(--n) * 0.07));
+  background-color: var(--c);
+  opacity: var(--o, 1);
+  border-radius: 28px 28px 0 0;
+  z-index: calc(10 - var(--n));
+  animation: riseIn 0.9s ease both;
+  animation-delay: calc((6 - var(--n)) * 0.07s);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 20;
+  padding: calc(var(--img-h) * 0.85 + 1.5rem) var(--pad-x) 2.5rem;
+}
+
+.hero-title {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: bold;
+  font-size: clamp(2.4rem, 12vw, 4.5rem);
+  line-height: 1;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.hero-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.4rem;
+  max-width: 640px;
+}
+
+.hero-card p {
+  margin: 0;
+  font-size: clamp(1rem, 0.85rem + 0.5vw, 1.3rem);
+  line-height: 1.55;
+  text-align: center;
+}
+
+@keyframes riseIn {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: none; opacity: var(--o, 1); }
+}
+
+@keyframes slideLeftToRight {
+  0%   { transform: translateX(-100%); }
+  60%  { transform: translateX(0%); }
+  100% { transform: translateX(-2%); }
+}
+
+/* Desktop / large tablet hero */
+@media (min-width: 821px) {
+  .hero {
+    --w: clamp(420px, 44vw, 700px);
+    --step: clamp(16px, 2.8vw, 42px);
+    min-height: clamp(600px, 100svh, 780px);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-image {
+    inset: 0;
+    height: auto;
+  }
+
+  .hero-image img {
+    object-position: 75% 20%;
+  }
+
+  .stripe {
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: calc(var(--w) + var(--n) * var(--step));
+    border-radius: 0 8px 8px 0;
+    animation-name: slideLeftToRight;
+    animation-duration: 1.2s;
+    animation-timing-function: ease;
+    animation-fill-mode: both;
+  }
+
+  .stripe::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -120px;
+    width: 125px;
+    height: 100%;
+    background-color: var(--c);
+    -webkit-mask-image: var(--wave);
+    mask-image: var(--wave);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  .hero-content {
+    width: var(--w);
+    padding: 3rem var(--pad-x) 4rem;
+  }
+
+  .hero-title {
+    white-space: nowrap;
+    font-size: clamp(3rem, 7vw, 9rem);
+  }
+}
+
+/* =========================================================
+   CONTENT PANELS (stacked, rounded, overlapping slightly)
+   ========================================================= */
+
+.panel {
+  position: relative;
+  margin-top: -32px;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--pad-x);
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -12px 28px -6px rgba(43, 3, 13, 0.35);
+  z-index: var(--z, 1);
+}
+
+.panel--1 { --z: 1; background: #882938; }
+.panel--2 { --z: 2; background: #A95455; }
+.panel--3 { --z: 3; background: #CE8570; }
+.panel--4 { --z: 4; background: #E8B38A; }
+.panel--5 { --z: 5; background: var(--bg); }
+
+.panel-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.panel-inner > * {
+  min-width: 0; /* stops grid children from forcing horizontal overflow */
+}
+
+.card {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.card h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-weight: bold;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.card p {
+  margin: 0;
+  font-size: clamp(1rem, 0.85rem + 0.55vw, 1.4rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.card a {
+  color: inherit;
+  font-weight: bold;
+}
+
+/* ---------- Media ---------- */
+
+.media {
+  display: flex;
+  justify-content: center;
+}
+
+.video-vertical {
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 16;
+  max-height: 80vh;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+
+.video-wide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+
+.media-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.panel-inner--stack {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- Slideshow ---------- */
+
+.slideshow-container {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow);
+  touch-action: pan-y;
+}
+
+.mySlides {
+  display: none;
+}
+
+.mySlides.is-active {
+  display: block;
+  animation: fade 0.8s;
+}
+
+.mySlides img {
+  width: 100%;
+  height: auto;
+}
+
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  margin: 0 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease;
+  z-index: 2;
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+
+.prev:hover,
+.next:hover,
+.prev:focus-visible,
+.next:focus-visible {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #bbb;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active,
+.dot:hover {
+  background: #fff;
+}
+
+@keyframes fade {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Contact image ---------- */
+
+.contact-image {
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  box-shadow: 0 22px 24px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   TABLET & DESKTOP LAYOUT
+   ========================================================= */
+
+@media (min-width: 821px) {
+  .panel-inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .panel-inner--stack {
+    grid-template-columns: 1fr;
+  }
+
+  /* put the media on the left for "flipped" panels */
+  .panel--flip .media {
+    order: -1;
+  }
+
+  .media-row {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .panel-inner--stack .card {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* contact: image left, card right */
+  .panel--5 .panel-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .contact-image {
+    width: 100%;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .prev,
+  .next {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* =========================================================
+   SCROLL EFFECTS (only where the browser supports them)
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .hero-image {
+      animation: dim linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 60%;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes dim {
+      from { filter: brightness(1); }
+      to   { filter: brightness(0.8); }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripe,
+  .mySlides.is-active {
+    animation: none;
+  }
+}

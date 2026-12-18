@@ -1,11 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2B030D" />
+  <meta name="description" content="Red Sabido – 3D artist, video editor, and aspiring developer." />
+  <title>Red Sabido Portfolio</title>
+  <link rel="stylesheet" href="index.css" />
 </head>
 <body>
-    
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-image">
+      <img src="img/red.jpg" alt="Red Sabido" />
+    </div>
+
+    <!-- decorative layered stripes -->
+    <div class="stripe" style="--n:6; --c:#2B030D; --o:.3" aria-hidden="true"></div>
+    <div class="stripe" style="--n:5; --c:#4A0819; --o:.7" aria-hidden="true"></div>
+    <div class="stripe" style="--n:4; --c:#6B1228; --o:.8" aria-hidden="true"></div>
+    <div class="stripe" style="--n:3; --c:#8F263E; --o:.9" aria-hidden="true"></div>
+    <div class="stripe" style="--n:2; --c:#B84A63" aria-hidden="true"></div>
+    <div class="stripe" style="--n:1; --c:#D9788E" aria-hidden="true"></div>
+    <div class="stripe" style="--n:0; --c:#F2A7B5" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">RED SABIDO</h1>
+      <div class="hero-card">
+        <p>
+          Hi, I am Red Sabido, a 3D artist, video editor, and aspiring developer
+          building stylized worlds, crisp motion edits, and interactive web
+          experiences. From Blender character rigs and Roblox animations to
+          front-end design, I love turning rough ideas into visuals that actually
+          stick. Scroll through to see what I have been making.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= ROBLOX ANIMATION ================= -->
+    <section class="panel panel--1">
+      <div class="panel-inner">
+        <div class="card reveal">
+          <h2>A glimpse of my Roblox animation using Blender</h2>
+          <p>
+            A look into my animation workflow, starting with character setup and
+            animation, followed by physics simulation, and finishing with
+            environment design and lighting.
+          </p>
+        </div>
+
+        <div class="media reveal">
+          <video class="video-vertical" autoplay muted loop playsinline preload="metadata">
+            <source src="vid/Wip%20roblox%20animation.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RIG-READY CHARACTER ================= -->
+    <section class="panel panel--2 panel--flip">
+      <div class="panel-inner">
+        <div class="card reveal">
+          <h2>Rig-Ready Character (Created from Scratch)</h2>
+          <p>
+            Personally sculpted, modeled, texture-painted, baked, rigged, and
+            rendered from the ground up. This short animation highlights the
+            character's topology, bone rig, physics, and lighting.
+          </p>
+        </div>
+
+        <div class="media reveal">
+          <video class="video-vertical" autoplay muted loop playsinline preload="metadata">
+            <source src="vid/Rude.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BICYCLE MODELS ================= -->
+    <section class="panel panel--3">
+      <div class="panel-inner">
+        <div class="card reveal">
+          <h2>3D Bicycle Models Across Different Eras</h2>
+          <p>
+            A series of fully realized 3D bicycle models representing different
+            time periods, complete with a look at their underlying topology.
+          </p>
+        </div>
+
+        <div class="media reveal">
+          <div class="slideshow-container" aria-roledescription="carousel" aria-label="3D bicycle models">
+            <div class="mySlides is-active"><img src="img/bikee1.png" alt="3D bicycle model 1" /></div>
+            <div class="mySlides"><img src="img/bikee2.png" alt="3D bicycle model 2" loading="lazy" /></div>
+            <div class="mySlides"><img src="img/bikee4.png" alt="3D bicycle model 3" loading="lazy" /></div>
+            <div class="mySlides"><img src="img/bikee3.png" alt="3D bicycle model 4" loading="lazy" /></div>
+            <div class="mySlides"><img src="img/bikee5.png" alt="3D bicycle model 5" loading="lazy" /></div>
+
+            <button class="prev" type="button" aria-label="Previous slide">&#10094;</button>
+            <button class="next" type="button" aria-label="Next slide">&#10095;</button>
+            <div class="dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRAND COLLABORATION ================= -->
+    <section class="panel panel--4">
+      <div class="panel-inner panel-inner--stack">
+        <div class="card reveal">
+          <h2>Local Brand Collaboration</h2>
+          <p>
+            I also partnered with a local brand to bring their creative vision
+            to life through animation.
+          </p>
+        </div>
+
+        <div class="media-row reveal">
+          <video class="video-wide" autoplay muted loop playsinline preload="metadata">
+            <source src="vid/0001.mp4" type="video/mp4" />
+          </video>
+          <video class="video-wide" autoplay muted loop playsinline preload="metadata">
+            <source src="vid/0002.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="panel panel--5">
+      <div class="panel-inner">
+        <div class="card reveal">
+          <h2>Let's work together</h2>
+          <p>
+            I'm currently open to freelance projects, internships, and
+            entry-level opportunities in video editing, 3D modeling, and web
+            development. Feel free to reach out at
+            <a href="mailto:sabidobabot@gmail.com">sabidobabot@gmail.com</a>
+            or connect with me on Discord: <strong>redfightinc</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ---------- Bicycle slideshow ---------- */
+    (function () {
+      var container = document.querySelector(".slideshow-container");
+      if (!container) return;
+
+      var slides = container.querySelectorAll(".mySlides");
+      var dotsWrap = container.querySelector(".dots");
+      var dots = [];
+      var index = 0;
+
+      for (var k = 0; k < slides.length; k++) {
+        (function (n) {
+          var d = document.createElement("button");
+          d.type = "button";
+          d.className = "dot";
+          d.setAttribute("aria-label", "Go to slide " + (n + 1));
+          d.addEventListener("click", function () { show(n); });
+          dotsWrap.appendChild(d);
+          dots.push(d);
+        })(k);
+      }
+
+      function show(n) {
+        index = (n + slides.length) % slides.length;
+        for (var i = 0; i < slides.length; i++) {
+          slides[i].classList.toggle("is-active", i === index);
+          dots[i].classList.toggle("active", i === index);
+        }
+      }
+
+      container.querySelector(".prev").addEventListener("click", function () { show(index - 1); });
+      container.querySelector(".next").addEventListener("click", function () { show(index + 1); });
+
+      /* swipe support for touch screens */
+      var startX = null;
+      container.addEventListener("touchstart", function (e) {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+      container.addEventListener("touchend", function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+        startX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+
+    /* ---------- Only play videos while they are on screen (saves data/battery on phones) ---------- */
+    (function () {
+      var videos = document.querySelectorAll("video");
+      if (!("IntersectionObserver" in window)) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var p = entry.target.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            entry.target.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+
+      videos.forEach(function (v) { observer.observe(v); });
+    })();
+  </script>
 </body>
 </html>
